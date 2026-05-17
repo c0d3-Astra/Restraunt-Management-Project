@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Restaurant DBMS
+
+Full-stack restaurant management and analytics app built with Next.js and PostgreSQL. The app lets users browse restaurant branches, explore branch menus, and run prebuilt or custom SQL queries against the database for reporting and insights.
+
+## Project Statement (CV-ready)
+
+Built a full-stack restaurant DBMS web app using Next.js (App Router), React, and PostgreSQL, delivering REST APIs, branch and menu discovery, and a query console for data analysis.
+
+## Features
+
+- Branch directory with search and location-based filtering
+- Branch menu page with categorized items and availability
+- Query console with multiple predefined reporting queries
+- Custom SQL query runner for ad-hoc exploration
+- Login and signup UI screens (UI-only)
+
+## Tech Stack
+
+- Frontend: Next.js 15, React 19, TypeScript, Tailwind CSS
+- Backend: Next.js API routes
+- Database: PostgreSQL (pg)
+
+## API Routes
+
+- `GET /api/branches` - list all branches
+- `GET /api/branch/:id/menu` - menu and items for a branch
+- `POST /api/query` - run predefined or custom SQL
+
+## Project Structure
+
+- `app/` - UI pages and components
+- `app/api/` - API routes
+- `lib/db.ts` - Postgres connection
 
 ## Getting Started
 
-First, run the development server:
+### 1) Install dependencies
+
+```bash
+npm install
+```
+
+### 2) Configure environment variables
+
+Create a `.env.local` file in the project root and set your database credentials:
+
+```bash
+PGHOST=localhost
+PGPORT=5432
+PGUSER=postgres
+PGPASSWORD=your_password
+PGDATABASE=db
+ALLOW_SQL_QUERY=true
+```
+
+Set `ALLOW_SQL_QUERY=true` only in trusted environments. When disabled, the `/api/query` endpoint returns 403.
+
+### 3) Run the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Notes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- The login and signup flows are UI-only and do not persist user accounts.
+- The query console executes SQL against the configured database. Use it carefully.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` - start the development server
+- `npm run build` - build for production
+- `npm run start` - run the production build
+- `npm run lint` - run ESLint
